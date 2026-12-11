@@ -167,6 +167,7 @@ def main() -> int:
         "certifications/sun-certified-java-programmer.png",
         "certifications/sun-certified-web-component-developer.png",
         "certifications/android-atc-certified-application-developer.png",
+        "certifications/u-start-silver-medal-illustration.png",
     ]
     home_page = dist / "index.html"
     if home_page.exists():

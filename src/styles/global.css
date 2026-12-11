@@ -266,7 +266,7 @@ img {
 }
 
 .certification-badge-verify,
-.certification-badge-issuer {
+.certification-badge-caption {
   display: block;
   margin-top: 0.2rem;
   font-size: 0.875rem;
@@ -278,7 +278,7 @@ img {
   text-underline-offset: 0.18em;
 }
 
-.certification-badge-issuer {
+.certification-badge-caption {
   color: var(--muted);
 }
 

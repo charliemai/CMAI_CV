@@ -6,7 +6,6 @@ import {
   experience,
   languages,
   metrics,
-  otherCertificationsAndRecognition,
   profile,
   skillGroups,
 } from "../data/site";
@@ -25,9 +24,6 @@ import {
     <section class="cv-certifications" aria-labelledby="certifications-title">
       <h2 id="certifications-title">Certifications and recognition</h2>
       <CertificationBadgeList />
-      <ul class="tag-list" aria-label="Other certifications and recognition">
-        {otherCertificationsAndRecognition.map((certification) => <li class="tag">{certification}</li>)}
-      </ul>
     </section>
     <div class="button-row">
       <a class="button" href={"mailto:" + profile.email}>Contact Charlie</a>

@@ -252,7 +252,7 @@ export type CertificationBadgeEntry = {
   badgeImage: string;
   verificationUrl?: string;
   verificationProvider?: "Credly" | "PeopleCert";
-  issuer?: string;
+  caption?: string;
 };
 
 export const certificationBadges: CertificationBadgeEntry[] = [
@@ -300,22 +300,23 @@ export const certificationBadges: CertificationBadgeEntry[] = [
   {
     title: "Sun Certified Java Programmer (SCJP)",
     badgeImage: "/certifications/sun-certified-java-programmer.png",
-    issuer: "Sun Microsystems",
+    caption: "Sun Microsystems",
   },
   {
     title: "Sun Certified Web Component Developer for Java EE 1.4",
     badgeImage: "/certifications/sun-certified-web-component-developer.png",
-    issuer: "Sun Microsystems",
+    caption: "Sun Microsystems",
   },
   {
     title: "Android Certified Application Developer",
     badgeImage: "/certifications/android-atc-certified-application-developer.png",
-    issuer: "Android ATC",
+    caption: "Android ATC",
   },
-];
-
-export const otherCertificationsAndRecognition = [
-  "U-START Social Enterprise competition - Silver Medal",
+  {
+    title: "U-START Social Enterprise competition - Silver Medal",
+    badgeImage: "/certifications/u-start-silver-medal-illustration.png",
+    caption: "2017 Incubation Workshop · Commemorative illustration",
+  },
 ];
 
 export const languages = [
