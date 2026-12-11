@@ -147,26 +147,34 @@ def main() -> int:
             if not (ROOT / "public" / asset.lstrip("/")).exists():
                 fail(f"broken local asset: {asset}", failures)
 
-    certification = "AWS Certified Generative AI Developer – Professional"
+    badge_link = re.compile(
+        r'<a class="certification-badge(?: hero-certification)?"'
+        r' href="https://www\.credly\.com/badges/[0-9a-f-]{36}/public_url"'
+        r' target="_blank" rel="noopener noreferrer"[^>]*>\s*'
+        r'<img src="/(certifications/[^"]+\.png)"',
+    )
+    badge_order = [
+        "certifications/aws-generative-ai-developer-professional.png",
+        "certifications/aws-ai-practitioner.png",
+        "certifications/aws-ai-practitioner-early-adopter.png",
+        "certifications/aws-solutions-architect-associate.png",
+        "certifications/snaplogic-integrator-training.png",
+        "certifications/oracle-java-ee-5-web-services-developer.png",
+        "certifications/oracle-java-ee-5-business-component-developer.png",
+    ]
     home_page = dist / "index.html"
-    if home_page.exists():
-        hero_link = re.search(
-            r'<a class="hero-certification" href="https://www\.credly\.com/badges/[0-9a-f-]{36}/public_url"'
-            r' target="_blank" rel="noopener noreferrer"[^>]*>(.*?)</a>',
-            read_text(home_page),
-            flags=re.DOTALL,
-        )
-        badge = "certifications/aws-generative-ai-developer-professional.png"
-        if not hero_link or certification not in hero_link[1] or f'src="/{badge}"' not in hero_link[1]:
-            fail("the built homepage must open Credly badge verification in a new tab", failures)
-        if not (dist / badge).is_file():
-            fail("the AWS badge image is missing from the built site", failures)
+    if home_page.exists() and badge_link.findall(read_text(home_page)) != badge_order[:1]:
+        fail("the built homepage must open the featured Credly badge in a new tab", failures)
 
     cv_page = dist / "cv" / "index.html"
     if cv_page.exists():
         cv_html = read_text(cv_page)
-        if certification not in cv_html or 'id="certifications-title"' not in cv_html:
-            fail("AWS certification or its section anchor is missing from the built CV", failures)
+        intro = cv_html.split('class="cv-layout"', 1)[0]
+        if 'id="certifications-title"' not in intro or badge_link.findall(intro) != badge_order:
+            fail("the built CV must feature the ordered Credly badges above its main content", failures)
+    for badge in badge_order:
+        if not (dist / badge).is_file():
+            fail(f"badge image missing from the built site: {badge}", failures)
 
     if (ROOT / "public" / "cv.pdf").exists() or (dist / "cv.pdf").exists():
         fail("the former CV PDF must not be published", failures)

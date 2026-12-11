@@ -247,25 +247,28 @@ img {
   font-style: normal;
 }
 
-.hero-certification {
+.certification-badge {
   display: inline-flex;
   max-width: 100%;
   align-items: center;
   gap: 0.75rem;
+  color: var(--cyan-dark);
+  line-height: 1.4;
+}
+
+.hero-certification {
   margin-top: 1.15rem;
   padding: 0.5rem 0.75rem;
   border-inline-start: 3px solid var(--cyan);
   border-radius: 0 0.4rem 0.4rem 0;
   background: var(--cyan-soft);
-  color: var(--cyan-dark);
-  line-height: 1.4;
 }
 
-.hero-certification img {
+.certification-badge img {
   flex: none;
 }
 
-.hero-certification-verify {
+.certification-badge-verify {
   display: block;
   margin-top: 0.2rem;
   font-size: 0.875rem;
@@ -768,14 +771,43 @@ img {
   margin-bottom: 4rem;
 }
 
+.cv-certifications {
+  margin-top: 1.75rem;
+}
+
 #certifications-title {
   scroll-margin-top: 9rem;
 }
 
-.cv-main > section > h2 {
+.cv-main > section > h2,
+.cv-certifications > h2 {
   margin: 0 0 1.3rem;
   font-size: 1.75rem;
   letter-spacing: -0.05em;
+}
+
+.cv-badge-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-badge-list .certification-badge {
+  width: 100%;
+  height: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--panel);
+}
+
+.cv-badge-list .certification-badge:hover,
+.cv-badge-list .certification-badge:focus-visible {
+  border-color: var(--cyan);
+  background: var(--cyan-soft);
 }
 
 .skill-groups {
@@ -1255,6 +1287,34 @@ img {
   .hero-copy h1,
   .page-intro h1 {
     font-size: clamp(2.55rem, 14vw, 3.7rem);
+  }
+
+  .cv-intro h1 {
+    font-size: clamp(2.15rem, 9.5vw, 3.25rem);
+  }
+
+  .cv-intro > p:not(.eyebrow) {
+    margin-top: 0.75rem;
+    font-size: 0.94rem;
+    line-height: 1.45;
+  }
+
+  .cv-certifications {
+    margin-top: 1.25rem;
+  }
+
+  .cv-certifications > h2 {
+    margin-bottom: 0.85rem;
+    font-size: 1.4rem;
+  }
+
+  .cv-badge-list .certification-badge {
+    padding: 0.625rem;
+  }
+
+  .cv-badge-list img {
+    width: 3.25rem;
+    height: 3.25rem;
   }
 
   .button-row,

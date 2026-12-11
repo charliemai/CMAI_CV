@@ -247,19 +247,56 @@ export const education = [
   },
 ];
 
-export const generativeAiDeveloperCertification = {
+export type CredlyCertification = {
+  title: string;
+  badgeImage: string;
+  verificationUrl: string;
+};
+
+export const generativeAiDeveloperCertification: CredlyCertification = {
   title: "AWS Certified Generative AI Developer – Professional",
   badgeImage: "/certifications/aws-generative-ai-developer-professional.png",
   verificationUrl: "https://www.credly.com/badges/f4c47aec-40eb-43f5-a558-dab14f9df6df/public_url",
 };
 
-export const certifications = [
-  generativeAiDeveloperCertification.title,
-  "AWS Certified Solutions Architect - Associate",
+export const certificationBadges: CredlyCertification[] = [
+  generativeAiDeveloperCertification,
+  {
+    title: "AWS Certified AI Practitioner",
+    badgeImage: "/certifications/aws-ai-practitioner.png",
+    verificationUrl: "https://www.credly.com/badges/65ebd288-a0ad-495d-8890-90a4450383da/public_url",
+  },
+  {
+    title: "AWS Certified AI Practitioner Early Adopter",
+    badgeImage: "/certifications/aws-ai-practitioner-early-adopter.png",
+    verificationUrl: "https://www.credly.com/badges/cbff381c-e644-499c-a2f8-8a643373d0e3/public_url",
+  },
+  {
+    title: "AWS Certified Solutions Architect – Associate",
+    badgeImage: "/certifications/aws-solutions-architect-associate.png",
+    verificationUrl: "https://www.credly.com/badges/bf6dc409-7f63-48b9-ad96-b443a3f35d73/public_url",
+  },
+  {
+    title: "SnapLogic Integrator Training",
+    badgeImage: "/certifications/snaplogic-integrator-training.png",
+    verificationUrl: "https://www.credly.com/badges/53da73d4-a8b0-49b6-9683-865a345ba1ec/public_url",
+  },
+  {
+    title: "Oracle Certified Professional, Java EE 5 Web Services Developer",
+    badgeImage: "/certifications/oracle-java-ee-5-web-services-developer.png",
+    verificationUrl: "https://www.credly.com/badges/d2eb5ae1-0016-406e-a04a-98b9accafb6a/public_url",
+  },
+  {
+    title: "Oracle Certified Professional, Java EE 5 Business Component Developer",
+    badgeImage: "/certifications/oracle-java-ee-5-business-component-developer.png",
+    verificationUrl: "https://www.credly.com/badges/bb89dba5-bcf0-4d2e-a89b-2a2b33270dc0/public_url",
+  },
+];
+
+export const otherCertificationsAndRecognition = [
   "U-START Social Enterprise competition - Silver Medal",
   "Sun Certified Java Programmer (SCJP)",
   "Sun Certified Web Component Developer for Java EE 1.4",
-  "Oracle Certified Professional, Java EE 5 Web Services Developer",
   "Android Certified Application Developer",
 ];
 

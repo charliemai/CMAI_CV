@@ -1,11 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import CertificationBadge from "../components/CertificationBadge.astro";
 import {
-  certifications,
+  certificationBadges,
   education,
   experience,
   languages,
   metrics,
+  otherCertificationsAndRecognition,
   profile,
   skillGroups,
 } from "../data/site";
@@ -15,16 +17,27 @@ import {
   title="CV | Charlie Mai - Cloud, DevOps & Production Reliability Engineer"
   description="Web CV for Charlie Mai, a Dublin-based Cloud, DevOps and Production Reliability Engineer with AWS CloudFront SME experience."
 >
-  <section class="page-intro">
+  <div class="page-intro cv-intro">
     <p class="eyebrow">Curriculum vitae</p>
     <h1>Experience that holds up under pressure.</h1>
     <p>
       Cloud operations, production reliability, distributed systems, incident investigation and practical automation.
     </p>
+    <section class="cv-certifications" aria-labelledby="certifications-title">
+      <h2 id="certifications-title">Certifications and recognition</h2>
+      <ul class="cv-badge-list" aria-label="Credly badges">
+        {certificationBadges.map((certification) => (
+          <li><CertificationBadge certification={certification} /></li>
+        ))}
+      </ul>
+      <ul class="tag-list" aria-label="Other certifications and recognition">
+        {otherCertificationsAndRecognition.map((certification) => <li class="tag">{certification}</li>)}
+      </ul>
+    </section>
     <div class="button-row">
       <a class="button" href={"mailto:" + profile.email}>Contact Charlie</a>
     </div>
-  </section>
+  </div>
 
   <div class="cv-layout">
     <aside class="cv-aside" aria-label="CV summary">
@@ -111,13 +124,6 @@ import {
             </article>
           ))}
         </div>
-      </section>
-
-      <section aria-labelledby="certifications-title">
-        <h2 id="certifications-title">Certifications and recognition</h2>
-        <ul class="tag-list" aria-label="Certifications and recognition">
-          {certifications.map((certification) => <li class="tag">{certification}</li>)}
-        </ul>
       </section>
     </div>
   </div>

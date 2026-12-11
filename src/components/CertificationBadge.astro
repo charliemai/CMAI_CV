@@ -1,0 +1,24 @@
+---
+import type { CredlyCertification } from "../data/site";
+
+interface Props {
+  certification: CredlyCertification;
+  featured?: boolean;
+}
+
+const { certification, featured = false } = Astro.props;
+---
+
+<a
+  class:list={["certification-badge", { "hero-certification": featured }]}
+  href={certification.verificationUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={`${certification.title}. Verify on Credly (opens in a new tab)`}
+>
+  <img src={certification.badgeImage} alt="" width="72" height="72" />
+  <span>
+    <strong>{certification.title}</strong>
+    <span class="certification-badge-verify">Verify on Credly</span>
+  </span>
+</a>
