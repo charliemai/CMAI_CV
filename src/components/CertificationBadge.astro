@@ -6,7 +6,7 @@ interface Props {
 }
 
 const { certification } = Astro.props;
-const { title, badgeImage, verificationUrl, verificationProvider = "Credly", caption, description } = certification;
+const { title, badgeImage, verificationUrl, verificationProvider = "Credly", caption } = certification;
 const Card = verificationUrl ? "a" : "div";
 const verificationLabel = `Verify on ${verificationProvider}`;
 const linkAttributes = verificationUrl ? {
@@ -24,6 +24,5 @@ const linkAttributes = verificationUrl ? {
     {verificationUrl
       ? <span class="certification-badge-verify">{verificationLabel}</span>
       : <span class="certification-badge-caption">{caption}</span>}
-    {description && <span class="certification-badge-description">{description}</span>}
   </span>
 </Card>

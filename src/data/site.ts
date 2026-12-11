@@ -254,7 +254,6 @@ export type CertificationBadgeEntry = {
   verificationUrl?: string;
   verificationProvider?: "Credly" | "PeopleCert";
   caption?: string;
-  description?: string;
 };
 
 export const certificationBadges: CertificationBadgeEntry[] = [
@@ -327,10 +326,9 @@ export const certificationBadges: CertificationBadgeEntry[] = [
   },
   {
     id: "u-start-silver-medal",
-    title: "U-START Social Enterprise competition - Silver Medal",
+    title: "U-START Social Enterprise – Silver Medal",
     badgeImage: "/certifications/u-start-silver-medal-illustration.png",
-    caption: "2017 Incubation Workshop · Commemorative illustration",
-    description: "The proposal paired a single traffic-violation reporting app with a way to direct designated fines to social welfare organisations.",
+    caption: "2017 · Commemorative illustration",
   },
 ];
 
@@ -446,7 +444,7 @@ export const projects: ProjectEntry[] = [
       "Use real usage scale as evidence of a shipped product, not as a substitute for a reliability claim.",
     ],
     outcome:
-      "More than 440,000 reports were handled through the platform. The related social-enterprise concept also received a U-START competition Silver Medal.",
+      "The platform handled more than 440,000 reports. A related proposal to centralise traffic-violation reporting and direct designated fines to social welfare organisations won a Silver Medal at the 2017 U-START Social Enterprise Incubation Workshop.",
     currentStatus: "Public impact case study; historical product evidence.",
     next: "Document the product's evolution and separate current public facts from historical implementation detail.",
   },
