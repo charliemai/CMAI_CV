@@ -57,7 +57,6 @@ export const profile = {
   location: "Dublin, Ireland",
   email: "me@cmai.ai",
   image: "/profile.JPG",
-  cv: "/cv.pdf",
   links: {
     github: "https://github.com/charliemai",
     linkedin: "https://www.linkedin.com/in/charlie-mai/",
@@ -249,6 +248,7 @@ export const education = [
 ];
 
 export const certifications = [
+  "AWS Certified Generative AI Developer – Professional",
   "AWS Certified Solutions Architect - Associate",
   "U-START Social Enterprise competition - Silver Medal",
   "Sun Certified Java Programmer (SCJP)",

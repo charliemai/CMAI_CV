@@ -1,5 +1,6 @@
 {
   "redirects": [
+    { "source": "/cv.pdf", "destination": "/cv/", "permanent": true },
     { "source": "/insights", "destination": "/writing/", "permanent": true },
     { "source": "/blog/", "destination": "/writing/", "permanent": true },
     { "source": "/blog/tag/Learning", "destination": "/learning/", "permanent": true },
