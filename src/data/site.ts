@@ -247,11 +247,14 @@ export const education = [
   },
 ];
 
-export const generativeAiDeveloperCertification =
-  "AWS Certified Generative AI Developer – Professional";
+export const generativeAiDeveloperCertification = {
+  title: "AWS Certified Generative AI Developer – Professional",
+  badgeImage: "/certifications/aws-generative-ai-developer-professional.png",
+  verificationUrl: "https://www.credly.com/badges/f4c47aec-40eb-43f5-a558-dab14f9df6df/public_url",
+};
 
 export const certifications = [
-  generativeAiDeveloperCertification,
+  generativeAiDeveloperCertification.title,
   "AWS Certified Solutions Architect - Associate",
   "U-START Social Enterprise competition - Silver Medal",
   "Sun Certified Java Programmer (SCJP)",

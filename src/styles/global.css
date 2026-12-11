@@ -248,20 +248,34 @@ img {
 }
 
 .hero-certification {
-  display: inline-block;
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.75rem;
   margin-top: 1.15rem;
   padding: 0.5rem 0.75rem;
   border-inline-start: 3px solid var(--cyan);
   border-radius: 0 0.4rem 0.4rem 0;
   background: var(--cyan-soft);
   color: var(--cyan-dark);
-  font-weight: 700;
   line-height: 1.4;
+}
+
+.hero-certification img {
+  flex: none;
+}
+
+.hero-certification-verify {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.875rem;
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
 
-.hero-certification:hover {
+.hero-certification:hover,
+.hero-certification:focus-visible {
   background: var(--panel);
 }
 
