@@ -147,9 +147,18 @@ def main() -> int:
             if not (ROOT / "public" / asset.lstrip("/")).exists():
                 fail(f"broken local asset: {asset}", failures)
 
+    certification = "AWS Certified Generative AI Developer – Professional"
+    home_page = dist / "index.html"
+    if home_page.exists():
+        hero_link = rf'<a class="hero-certification" href="/cv/#certifications-title">\s*{re.escape(certification)}\s*</a>'
+        if not re.search(hero_link, read_text(home_page)):
+            fail("AWS certification link is missing from the built homepage hero", failures)
+
     cv_page = dist / "cv" / "index.html"
-    if cv_page.exists() and "AWS Certified Generative AI Developer – Professional" not in read_text(cv_page):
-        fail("AWS Generative AI Developer certification is missing from the built CV", failures)
+    if cv_page.exists():
+        cv_html = read_text(cv_page)
+        if certification not in cv_html or 'id="certifications-title"' not in cv_html:
+            fail("AWS certification or its section anchor is missing from the built CV", failures)
 
     if (ROOT / "public" / "cv.pdf").exists() or (dist / "cv.pdf").exists():
         fail("the former CV PDF must not be published", failures)
@@ -165,7 +174,7 @@ def main() -> int:
     print("VALIDATION PASSED")
     print(f"- source assertions: {len(required)} required / {len(forbidden)} forbidden")
     print(f"- built routes: {len(built_routes)}")
-    print("- web CV certification and former PDF route")
+    print("- homepage and CV certification, and former PDF route")
     return 0
 
 

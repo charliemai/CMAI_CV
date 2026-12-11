@@ -247,8 +247,11 @@ export const education = [
   },
 ];
 
+export const generativeAiDeveloperCertification =
+  "AWS Certified Generative AI Developer – Professional";
+
 export const certifications = [
-  "AWS Certified Generative AI Developer – Professional",
+  generativeAiDeveloperCertification,
   "AWS Certified Solutions Architect - Associate",
   "U-START Social Enterprise competition - Silver Medal",
   "Sun Certified Java Programmer (SCJP)",

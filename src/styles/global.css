@@ -247,6 +247,24 @@ img {
   font-style: normal;
 }
 
+.hero-certification {
+  display: inline-block;
+  margin-top: 1.15rem;
+  padding: 0.5rem 0.75rem;
+  border-inline-start: 3px solid var(--cyan);
+  border-radius: 0 0.4rem 0.4rem 0;
+  background: var(--cyan-soft);
+  color: var(--cyan-dark);
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.hero-certification:hover {
+  background: var(--panel);
+}
+
 .hero-lede {
   max-width: 650px;
   margin: 1.7rem 0 0;
@@ -734,6 +752,10 @@ img {
 
 .cv-main > section {
   margin-bottom: 4rem;
+}
+
+#certifications-title {
+  scroll-margin-top: 9rem;
 }
 
 .cv-main > section > h2 {
