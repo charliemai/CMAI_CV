@@ -254,6 +254,7 @@ export type CertificationBadgeEntry = {
   verificationUrl?: string;
   verificationProvider?: "Credly" | "PeopleCert";
   caption?: string;
+  description?: string;
 };
 
 export const certificationBadges: CertificationBadgeEntry[] = [
@@ -329,6 +330,7 @@ export const certificationBadges: CertificationBadgeEntry[] = [
     title: "U-START Social Enterprise competition - Silver Medal",
     badgeImage: "/certifications/u-start-silver-medal-illustration.png",
     caption: "2017 Incubation Workshop · Commemorative illustration",
+    description: "The proposal paired a single traffic-violation reporting app with a way to direct designated fines to social welfare organisations.",
   },
 ];
 

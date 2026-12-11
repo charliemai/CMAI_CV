@@ -266,7 +266,8 @@ img {
 }
 
 .certification-badge-verify,
-.certification-badge-caption {
+.certification-badge-caption,
+.certification-badge-description {
   display: block;
   margin-top: 0.2rem;
   font-size: 0.875rem;
@@ -280,6 +281,11 @@ img {
 
 .certification-badge-caption {
   color: var(--muted);
+}
+
+.certification-badge-description {
+  margin-top: 0.45rem;
+  color: var(--ink-soft);
 }
 
 .home-certifications {
