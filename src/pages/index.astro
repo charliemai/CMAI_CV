@@ -25,7 +25,13 @@ const plannedWriting = writing.slice(0, 2);
     <div class="hero-copy">
       <p class="eyebrow">Dublin - Cloud operations - Production reliability</p>
       <h1 id="hero-title">Cloud, DevOps &amp; <em>Production Reliability</em> Engineer.</h1>
-      <a class="hero-certification" href={generativeAiDeveloperCertification.verificationUrl}>
+      <a
+        class="hero-certification"
+        href={generativeAiDeveloperCertification.verificationUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${generativeAiDeveloperCertification.title}. Verify on Credly (opens in a new tab)`}
+      >
         <img src={generativeAiDeveloperCertification.badgeImage} alt="" width="72" height="72" />
         <span>
           <strong>{generativeAiDeveloperCertification.title}</strong>

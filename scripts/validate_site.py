@@ -151,13 +151,14 @@ def main() -> int:
     home_page = dist / "index.html"
     if home_page.exists():
         hero_link = re.search(
-            r'<a class="hero-certification" href="https://www\.credly\.com/badges/[0-9a-f-]{36}/public_url">(.*?)</a>',
+            r'<a class="hero-certification" href="https://www\.credly\.com/badges/[0-9a-f-]{36}/public_url"'
+            r' target="_blank" rel="noopener noreferrer"[^>]*>(.*?)</a>',
             read_text(home_page),
             flags=re.DOTALL,
         )
         badge = "certifications/aws-generative-ai-developer-professional.png"
         if not hero_link or certification not in hero_link[1] or f'src="/{badge}"' not in hero_link[1]:
-            fail("the built homepage must link the AWS badge and title to Credly verification", failures)
+            fail("the built homepage must open Credly badge verification in a new tab", failures)
         if not (dist / badge).is_file():
             fail("the AWS badge image is missing from the built site", failures)
 
