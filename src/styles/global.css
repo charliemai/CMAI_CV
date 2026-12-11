@@ -286,10 +286,40 @@ img {
   margin-top: 1.35rem;
 }
 
-.home-certifications h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.2rem;
-  line-height: 1.3;
+.home-certifications > .certification-badge {
+  padding: 0.5rem 0.75rem;
+  border-inline-start: 3px solid var(--cyan);
+  border-radius: 0 0.4rem 0.4rem 0;
+  background: var(--cyan-soft);
+}
+
+.certification-thumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.certification-thumbnails a {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: var(--panel);
+}
+
+.certification-thumbnails img {
+  object-fit: contain;
+}
+
+.home-certifications > .certification-badge:hover,
+.certification-thumbnails a:hover {
+  background: var(--cyan-soft);
+  box-shadow: inset 0 0 0 1px var(--cyan);
 }
 
 .hero-lede {
@@ -785,7 +815,9 @@ img {
   margin-top: 1.75rem;
 }
 
-#certifications-title {
+#home-certifications-title,
+#certifications-title,
+.certification-badge-list > li {
   scroll-margin-top: 9rem;
 }
 
@@ -814,7 +846,7 @@ img {
   background: var(--panel);
 }
 
-.home-certifications li:first-child .certification-badge {
+.certification-badge-list > li:target .certification-badge {
   border-color: var(--cyan);
   background: var(--cyan-soft);
 }

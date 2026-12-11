@@ -5,6 +5,6 @@ import { certificationBadges } from "../data/site";
 
 <ul class="certification-badge-list" aria-label="Certification and recognition cards">
   {certificationBadges.map((certification) => (
-    <li><CertificationBadge certification={certification} /></li>
+    <li id={certification.id}><CertificationBadge certification={certification} /></li>
   ))}
 </ul>

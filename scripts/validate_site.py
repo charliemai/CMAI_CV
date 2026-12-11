@@ -169,26 +169,40 @@ def main() -> int:
         "certifications/android-atc-certified-application-developer.png",
         "certifications/u-start-silver-medal-illustration.png",
     ]
+    thumbnail_links = []
     home_page = dist / "index.html"
     if home_page.exists():
         hero = read_text(home_page).split('class="section metrics-section"', 1)[0]
+        thumbnail_links = re.findall(
+            r'<a href="/cv/#([a-z0-9-]+)" aria-label="[^"]+">\s*'
+            r'<img src="/(certifications/[^"]+\.png)"[^>]*>\s*</a>',
+            hero,
+        )
         if (
             'id="home-certifications-title"' not in hero
-            or badge_card.findall(hero) != badge_order
-            or badge_link.findall(hero) != badge_order[:8]
+            or badge_card.findall(hero) != badge_order[:1]
+            or badge_link.findall(hero) != badge_order[:1]
+            or [asset for _, asset in thumbnail_links] != badge_order[1:]
         ):
-            fail("the homepage hero must show all ordered badges with their public verification links", failures)
+            fail("the homepage must show one featured badge and ordered image-only CV links", failures)
 
     cv_page = dist / "cv" / "index.html"
     if cv_page.exists():
         cv_html = read_text(cv_page)
         intro = cv_html.split('class="cv-layout"', 1)[0]
+        cv_targets = dict(re.findall(
+            r'<li id="([a-z0-9-]+)">\s*<(?:a|div) class="certification-badge"[^>]*>\s*'
+            r'<img src="/(certifications/[^"]+\.png)"',
+            intro,
+        ))
         if (
             'id="certifications-title"' not in intro
             or badge_card.findall(intro) != badge_order
             or badge_link.findall(intro) != badge_order[:8]
         ):
             fail("the built CV must feature the ordered Credly badges above its main content", failures)
+        if any(cv_targets.get(target) != asset for target, asset in thumbnail_links):
+            fail("a homepage thumbnail does not open its matching certification on the CV", failures)
     for badge in badge_order:
         if not (dist / badge).is_file():
             fail(f"badge image missing from the built site: {badge}", failures)
