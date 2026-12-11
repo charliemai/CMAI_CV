@@ -147,30 +147,46 @@ def main() -> int:
             if not (ROOT / "public" / asset.lstrip("/")).exists():
                 fail(f"broken local asset: {asset}", failures)
 
+    badge_card = re.compile(
+        r'<(?:a|div) class="certification-badge"[^>]*>\s*<img src="/(certifications/[^"]+\.png)"'
+    )
     badge_link = re.compile(
-        r'<a class="certification-badge(?: hero-certification)?"'
-        r' href="https://www\.credly\.com/badges/[0-9a-f-]{36}/public_url"'
-        r' target="_blank" rel="noopener noreferrer"[^>]*>\s*'
-        r'<img src="/(certifications/[^"]+\.png)"',
+        r'<a class="certification-badge" href="https://(?:www\.credly\.com/badges/[0-9a-f-]{36}/public_url'
+        r'|www\.peoplecert\.org/public-profile\?ed=[A-Za-z0-9_-]+)"'
+        r' target="_blank" rel="noopener noreferrer"[^>]*>\s*<img src="/(certifications/[^"]+\.png)"'
     )
     badge_order = [
         "certifications/aws-generative-ai-developer-professional.png",
         "certifications/aws-ai-practitioner.png",
         "certifications/aws-ai-practitioner-early-adopter.png",
         "certifications/aws-solutions-architect-associate.png",
+        "certifications/prince2-project-management-foundation.png",
         "certifications/snaplogic-integrator-training.png",
         "certifications/oracle-java-ee-5-web-services-developer.png",
         "certifications/oracle-java-ee-5-business-component-developer.png",
+        "certifications/sun-certified-java-programmer.png",
+        "certifications/sun-certified-web-component-developer.png",
+        "certifications/android-atc-certified-application-developer.png",
     ]
     home_page = dist / "index.html"
-    if home_page.exists() and badge_link.findall(read_text(home_page)) != badge_order[:1]:
-        fail("the built homepage must open the featured Credly badge in a new tab", failures)
+    if home_page.exists():
+        hero = read_text(home_page).split('class="section metrics-section"', 1)[0]
+        if (
+            'id="home-certifications-title"' not in hero
+            or badge_card.findall(hero) != badge_order
+            or badge_link.findall(hero) != badge_order[:8]
+        ):
+            fail("the homepage hero must show all ordered badges with their public verification links", failures)
 
     cv_page = dist / "cv" / "index.html"
     if cv_page.exists():
         cv_html = read_text(cv_page)
         intro = cv_html.split('class="cv-layout"', 1)[0]
-        if 'id="certifications-title"' not in intro or badge_link.findall(intro) != badge_order:
+        if (
+            'id="certifications-title"' not in intro
+            or badge_card.findall(intro) != badge_order
+            or badge_link.findall(intro) != badge_order[:8]
+        ):
             fail("the built CV must feature the ordered Credly badges above its main content", failures)
     for badge in badge_order:
         if not (dist / badge).is_file():

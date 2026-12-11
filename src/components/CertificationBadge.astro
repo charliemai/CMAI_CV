@@ -1,24 +1,28 @@
 ---
-import type { CredlyCertification } from "../data/site";
+import type { CertificationBadgeEntry } from "../data/site";
 
 interface Props {
-  certification: CredlyCertification;
-  featured?: boolean;
+  certification: CertificationBadgeEntry;
 }
 
-const { certification, featured = false } = Astro.props;
+const { certification } = Astro.props;
+const { title, badgeImage, verificationUrl, verificationProvider = "Credly", issuer } = certification;
+const Card = verificationUrl ? "a" : "div";
+const verificationLabel = `Verify on ${verificationProvider}`;
+const linkAttributes = verificationUrl ? {
+  href: verificationUrl,
+  target: "_blank",
+  rel: "noopener noreferrer",
+  "aria-label": `${title}. ${verificationLabel} (opens in a new tab)`,
+} : {};
 ---
 
-<a
-  class:list={["certification-badge", { "hero-certification": featured }]}
-  href={certification.verificationUrl}
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label={`${certification.title}. Verify on Credly (opens in a new tab)`}
->
-  <img src={certification.badgeImage} alt="" width="72" height="72" />
+<Card class="certification-badge" {...linkAttributes}>
+  <img src={badgeImage} alt="" width="72" height="72" />
   <span>
-    <strong>{certification.title}</strong>
-    <span class="certification-badge-verify">Verify on Credly</span>
+    <strong>{title}</strong>
+    {verificationUrl
+      ? <span class="certification-badge-verify">{verificationLabel}</span>
+      : <span class="certification-badge-issuer">{issuer}</span>}
   </span>
-</a>
+</Card>

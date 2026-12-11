@@ -247,20 +247,20 @@ export const education = [
   },
 ];
 
-export type CredlyCertification = {
+export type CertificationBadgeEntry = {
   title: string;
   badgeImage: string;
-  verificationUrl: string;
+  verificationUrl?: string;
+  verificationProvider?: "Credly" | "PeopleCert";
+  issuer?: string;
 };
 
-export const generativeAiDeveloperCertification: CredlyCertification = {
-  title: "AWS Certified Generative AI Developer – Professional",
-  badgeImage: "/certifications/aws-generative-ai-developer-professional.png",
-  verificationUrl: "https://www.credly.com/badges/f4c47aec-40eb-43f5-a558-dab14f9df6df/public_url",
-};
-
-export const certificationBadges: CredlyCertification[] = [
-  generativeAiDeveloperCertification,
+export const certificationBadges: CertificationBadgeEntry[] = [
+  {
+    title: "AWS Certified Generative AI Developer – Professional",
+    badgeImage: "/certifications/aws-generative-ai-developer-professional.png",
+    verificationUrl: "https://www.credly.com/badges/f4c47aec-40eb-43f5-a558-dab14f9df6df/public_url",
+  },
   {
     title: "AWS Certified AI Practitioner",
     badgeImage: "/certifications/aws-ai-practitioner.png",
@@ -277,6 +277,12 @@ export const certificationBadges: CredlyCertification[] = [
     verificationUrl: "https://www.credly.com/badges/bf6dc409-7f63-48b9-ad96-b443a3f35d73/public_url",
   },
   {
+    title: "PRINCE2 Project Management Foundation (Version 7)",
+    badgeImage: "/certifications/prince2-project-management-foundation.png",
+    verificationUrl: "https://www.peoplecert.org/public-profile?ed=XCHu3ZqUTNL0zG2gezcwyWJWEwu1k8CM",
+    verificationProvider: "PeopleCert",
+  },
+  {
     title: "SnapLogic Integrator Training",
     badgeImage: "/certifications/snaplogic-integrator-training.png",
     verificationUrl: "https://www.credly.com/badges/53da73d4-a8b0-49b6-9683-865a345ba1ec/public_url",
@@ -291,13 +297,25 @@ export const certificationBadges: CredlyCertification[] = [
     badgeImage: "/certifications/oracle-java-ee-5-business-component-developer.png",
     verificationUrl: "https://www.credly.com/badges/bb89dba5-bcf0-4d2e-a89b-2a2b33270dc0/public_url",
   },
+  {
+    title: "Sun Certified Java Programmer (SCJP)",
+    badgeImage: "/certifications/sun-certified-java-programmer.png",
+    issuer: "Sun Microsystems",
+  },
+  {
+    title: "Sun Certified Web Component Developer for Java EE 1.4",
+    badgeImage: "/certifications/sun-certified-web-component-developer.png",
+    issuer: "Sun Microsystems",
+  },
+  {
+    title: "Android Certified Application Developer",
+    badgeImage: "/certifications/android-atc-certified-application-developer.png",
+    issuer: "Android ATC",
+  },
 ];
 
 export const otherCertificationsAndRecognition = [
   "U-START Social Enterprise competition - Silver Medal",
-  "Sun Certified Java Programmer (SCJP)",
-  "Sun Certified Web Component Developer for Java EE 1.4",
-  "Android Certified Application Developer",
 ];
 
 export const languages = [

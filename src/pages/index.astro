@@ -1,12 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import CertificationBadge from "../components/CertificationBadge.astro";
+import CertificationBadgeList from "../components/CertificationBadgeList.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import {
   experience,
   focusAreas,
-  generativeAiDeveloperCertification,
   metrics,
   profile,
   projects,
@@ -26,7 +25,10 @@ const plannedWriting = writing.slice(0, 2);
     <div class="hero-copy">
       <p class="eyebrow">Dublin - Cloud operations - Production reliability</p>
       <h1 id="hero-title">Cloud, DevOps &amp; <em>Production Reliability</em> Engineer.</h1>
-      <CertificationBadge certification={generativeAiDeveloperCertification} featured />
+      <section class="home-certifications" aria-labelledby="home-certifications-title">
+        <h2 id="home-certifications-title">Certifications and recognition</h2>
+        <CertificationBadgeList />
+      </section>
       <p class="hero-subline">
         {profile.currentRole} - Former AWS Cloud Support Engineer II and CloudFront SME - Part-time UCD MSc student
       </p>

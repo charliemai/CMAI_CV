@@ -1,8 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import CertificationBadge from "../components/CertificationBadge.astro";
+import CertificationBadgeList from "../components/CertificationBadgeList.astro";
 import {
-  certificationBadges,
   education,
   experience,
   languages,
@@ -25,11 +24,7 @@ import {
     </p>
     <section class="cv-certifications" aria-labelledby="certifications-title">
       <h2 id="certifications-title">Certifications and recognition</h2>
-      <ul class="cv-badge-list" aria-label="Credly badges">
-        {certificationBadges.map((certification) => (
-          <li><CertificationBadge certification={certification} /></li>
-        ))}
-      </ul>
+      <CertificationBadgeList />
       <ul class="tag-list" aria-label="Other certifications and recognition">
         {otherCertificationsAndRecognition.map((certification) => <li class="tag">{certification}</li>)}
       </ul>
